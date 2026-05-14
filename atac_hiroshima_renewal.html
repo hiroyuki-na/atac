@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NPO法人ATACひろしまは、高度な技術と経験を有する会員相互の協力により、中小企業が抱える新製品開発・技術開発・生産性向上・人材育成・新事業開拓等の経営革新諸問題の解決を支援します。">
+<meta name="keywords" content="ATACひろしま,中小企業支援,ものづくり,技術コンサルタント,広島,セミナー">
+<title>NPO法人 ATACひろしま | 中小企業の技術・経営革新を支援</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2744;
+    --navy-mid: #243360;
+    --navy-light: #2e4080;
+    --steel: #4a6fa5;
+    --steel-light: #7fa3cf;
+    --sky: #c8dff5;
+    --accent: #e05c2a;
+    --accent-light: #f08060;
+    --gold: #c9a84c;
+    --cream: #f8f5f0;
+    --white: #ffffff;
+    --gray-50: #f7f7f6;
+    --gray-100: #eeede8;
+    --gray-300: #bbbab3;
+    --gray-500: #7a7972;
+    --gray-700: #3c3c3a;
+    --gray-900: #1a1a19;
+    --text: #1a2744;
+    --text-muted: #5a6070;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== SKIP LINK ===== */
+  .skip-link {
+    position: absolute; top: -100px; left: 1rem; z-index: 9999;
+    background: var(--accent); color: #fff; padding: 8px 16px;
+    border-radius: 4px; text-decoration: none; font-size: 14px;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* ===== HEADER / NAV ===== */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(26, 39, 68, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 68px;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--white);
+  }
+  .logo-mark {
+    width: 40px; height: 40px; background: var(--accent);
+    border-radius: 6px; display: flex; align-items: center;
+    justify-content: center; font-family: 'DM Serif Display', serif;
+    font-size: 18px; font-weight: 400; color: #fff; flex-shrink: 0;
+    letter-spacing: -0.5px;
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .logo-en { font-family: 'DM Serif Display', serif; font-size: 15px; letter-spacing: 0.05em; color: var(--white); }
+  .logo-ja { font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; }
+
+  nav { display: flex; align-items: center; gap: 0; }
+  nav a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 13.5px; letter-spacing: 0.05em; padding: 8px 16px;
+    transition: color 0.2s; border-radius: 4px;
+  }
+  nav a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+
+  .nav-cta {
+    margin-left: 8px;
+    background: var(--accent) !important;
+    color: #fff !important;
+    padding: 8px 20px !important;
+    border-radius: 4px !important;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.1s !important;
+  }
+  .nav-cta:hover { background: var(--accent-light) !important; transform: translateY(-1px); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 8px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white); border-radius: 2px; transition: all 0.3s;
+  }
+
+  .mobile-nav {
+    display: none; flex-direction: column;
+    background: var(--navy); padding: 0 0 1rem;
+  }
+  .mobile-nav a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 15px; padding: 14px 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: block;
+  }
+  .mobile-nav.open { display: flex; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #1e3a6e 100%);
+    position: relative; overflow: hidden;
+    padding: 100px 2rem 80px;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-accent {
+    position: absolute; right: -100px; top: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(78, 111, 165, 0.25) 0%, transparent 70%);
+  }
+  .hero-accent2 {
+    position: absolute; left: -50px; bottom: -150px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 92, 42, 0.1) 0%, transparent 70%);
+  }
+
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; position: relative; z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-block; background: rgba(224,92,42,0.2);
+    border: 1px solid rgba(224,92,42,0.5);
+    color: #f09070; font-size: 12px; letter-spacing: 0.15em;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(26px, 3.5vw, 40px); font-weight: 700;
+    color: var(--white); line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--gold);
+  }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.65); font-size: 15px; line-height: 1.9;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px; border-radius: 4px; font-size: 14px;
+    font-weight: 500; text-decoration: none; cursor: pointer;
+    transition: all 0.2s; letter-spacing: 0.05em; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(224,92,42,0.3); }
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.3); }
+  .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; overflow: hidden;
+    margin-top: 2rem;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.04);
+    padding: 1.5rem 1rem; text-align: center;
+  }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px; color: var(--white);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .hero-stat-num span { font-size: 18px; color: var(--gold); }
+  .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; }
+
+  /* Hero Right panel */
+  .hero-right {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 2rem;
+  }
+  .hero-right h3 {
+    color: rgba(255,255,255,0.5); font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1.2rem; padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .news-list { list-style: none; }
+  .news-item {
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start;
+  }
+  .news-item:last-child { border-bottom: none; }
+  .news-date { font-size: 11px; color: rgba(255,255,255,0.4); white-space: nowrap; margin-top: 3px; }
+  .news-link {
+    color: rgba(255,255,255,0.8); text-decoration: none; font-size: 13.5px;
+    line-height: 1.5; transition: color 0.2s;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .news-link:hover { color: var(--gold); }
+  .news-badge {
+    display: inline-block; background: rgba(224,92,42,0.25);
+    color: #f09070; font-size: 10px; padding: 2px 8px; border-radius: 10px;
+    margin-right: 6px; white-space: nowrap;
+  }
+  .hero-right-footer { margin-top: 1rem; text-align: right; }
+  .hero-right-footer a { color: rgba(255,255,255,0.4); font-size: 12px; text-decoration: none; }
+  .hero-right-footer a:hover { color: var(--gold); }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 80px 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-block; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(22px, 3vw, 32px); font-weight: 700;
+    color: var(--navy); line-height: 1.4; margin-bottom: 1rem;
+  }
+  .section-desc { color: var(--text-muted); font-size: 15px; line-height: 1.9; max-width: 600px; }
+
+  .section-header { margin-bottom: 3rem; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-desc { margin: 0 auto; }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--cream); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px; background: var(--gray-100);
+    border: 1px solid var(--gray-100); border-radius: 12px; overflow: hidden;
+    margin-top: 0;
+  }
+
+  .service-card {
+    background: var(--white); padding: 2rem;
+    text-decoration: none; color: inherit;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .service-card:hover { background: var(--gray-50); }
+  .service-card:hover .service-arrow { transform: translateX(4px); }
+
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 8px;
+    background: var(--navy); display: flex; align-items: center;
+    justify-content: center; margin-bottom: 1.2rem;
+    font-size: 22px;
+  }
+  .service-card h3 {
+    font-size: 15px; font-weight: 700; color: var(--navy);
+    margin-bottom: 8px; line-height: 1.4;
+  }
+  .service-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .service-arrow {
+    display: inline-block; margin-top: 1rem;
+    color: var(--accent); font-size: 18px;
+    transition: transform 0.2s;
+  }
+
+  /* ===== SEMINAR ===== */
+  .seminar { background: var(--white); }
+
+  .seminar-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .seminar-card {
+    border: 1px solid var(--gray-100);
+    border-radius: 12px; overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    text-decoration: none; color: inherit; display: block;
+  }
+  .seminar-card:hover { box-shadow: 0 8px 32px rgba(26,39,68,0.1); transform: translateY(-3px); }
+
+  .seminar-card-head {
+    background: var(--navy); padding: 1.5rem;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .seminar-tag {
+    background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85);
+    font-size: 11px; padding: 3px 10px; border-radius: 10px; letter-spacing: 0.05em;
+  }
+  .seminar-badge {
+    background: var(--accent); color: #fff;
+    font-size: 10px; padding: 3px 10px; border-radius: 10px;
+    font-weight: 700; letter-spacing: 0.05em;
+  }
+
+  .seminar-card-body { padding: 1.5rem; }
+  .seminar-card-body h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px; font-weight: 700; color: var(--navy);
+    margin-bottom: 8px; line-height: 1.5;
+  }
+  .seminar-card-body p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  .seminar-meta {
+    display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;
+  }
+  .seminar-meta-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+  .seminar-meta-item svg { width: 14px; height: 14px; opacity: 0.5; }
+
+  .seminar-cta { padding: 1rem 1.5rem; border-top: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; }
+  .seminar-cta span { font-size: 13px; color: var(--accent); font-weight: 700; }
+  .seminar-cta-arrow { font-size: 18px; color: var(--accent); transition: transform 0.2s; }
+  .seminar-card:hover .seminar-cta-arrow { transform: translateX(4px); }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--navy); position: relative; overflow: hidden; }
+  .about::before {
+    content: ''; position: absolute; right: 0; top: 0;
+    width: 50%; height: 100%;
+    background: rgba(255,255,255,0.02);
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; position: relative; z-index: 1;
+  }
+
+  .about .section-label { color: var(--gold); }
+  .about .section-title { color: var(--white); }
+  .about .section-desc { color: rgba(255,255,255,0.55); max-width: none; }
+
+  .about-highlights {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; overflow: hidden; margin-top: 2rem;
+  }
+  .highlight-item {
+    background: rgba(255,255,255,0.03);
+    padding: 1.5rem;
+  }
+  .highlight-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; color: var(--gold); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .highlight-num sup { font-size: 16px; vertical-align: top; margin-top: 8px; display: inline-block; }
+  .highlight-label { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  .about-right { }
+  .feature-list { list-style: none; }
+  .feature-item {
+    display: flex; gap: 1rem; padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(201,168,76,0.15); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .feature-text h4 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .feature-text p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  /* ===== SUBSIDIES ===== */
+  .subsidies { background: var(--cream); }
+
+  .subsidy-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .subsidy-card {
+    background: var(--white); border-radius: 12px;
+    padding: 2rem; border: 1px solid var(--gray-100);
+    position: relative; overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .subsidy-card:hover { box-shadow: 0 6px 24px rgba(26,39,68,0.08); }
+
+  .subsidy-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+  }
+
+  .subsidy-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .subsidy-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; }
+  .subsidy-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    text-decoration: none; transition: gap 0.2s;
+  }
+  .subsidy-link:hover { gap: 10px; }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--white); }
+
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 26px; font-weight: 700; color: var(--navy);
+    margin-bottom: 1rem; line-height: 1.4;
+  }
+  .contact-info p { font-size: 14px; color: var(--text-muted); line-height: 1.9; margin-bottom: 2rem; }
+
+  .contact-details { list-style: none; }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--gray-100);
+  }
+  .contact-detail:last-child { border-bottom: none; }
+  .contact-detail-icon {
+    width: 36px; height: 36px; background: var(--cream);
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0; font-size: 16px;
+  }
+  .contact-detail-text dt { font-size: 11px; color: var(--gray-300); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+  .contact-detail-text dd { font-size: 14px; color: var(--navy); font-weight: 500; }
+
+  .contact-form {
+    background: var(--cream); border-radius: 16px;
+    padding: 2.5rem;
+  }
+  .contact-form h3 {
+    font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 1.5rem;
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+  .form-group label span { color: var(--accent); margin-left: 4px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--gray-100);
+    border-radius: 6px; font-size: 14px; font-family: inherit;
+    background: var(--white); color: var(--text);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--steel);
+    box-shadow: 0 0 0 3px rgba(74,111,165,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    width: 100%; padding: 14px; background: var(--navy);
+    color: #fff; border: none; border-radius: 6px;
+    font-size: 15px; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: background 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .form-submit:hover { background: var(--navy-light); }
+
+  /* ===== NEWS SECTION ===== */
+  .news-section { background: var(--gray-50); }
+
+  .news-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem; margin-top: 2rem;
+  }
+
+  .news-card {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: 10px; padding: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .news-card:hover { box-shadow: 0 4px 16px rgba(26,39,68,0.07); }
+
+  .news-card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .news-card-date { font-size: 12px; color: var(--gray-300); }
+  .news-card-tag {
+    font-size: 11px; background: var(--sky); color: var(--navy);
+    padding: 2px 8px; border-radius: 10px; font-weight: 500;
+  }
+  .news-card h3 { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.5; margin-bottom: 8px; }
+  .news-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--gray-900); color: rgba(255,255,255,0.5);
+  }
+
+  .footer-top {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding: 4rem 2rem 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-brand .logo { margin-bottom: 1rem; }
+  .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 280px; }
+
+  .footer-nav h4 { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-nav ul { list-style: none; }
+  .footer-nav li { margin-bottom: 8px; }
+  .footer-nav a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-nav a:hover { color: var(--white); }
+
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-copy { font-size: 12px; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,0.3); text-decoration: none; }
+  .footer-links a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  .hero-content { animation: fadeUp 0.7s ease both; }
+  .hero-right-panel { animation: fadeUp 0.7s 0.15s ease both; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-right-panel { display: none; }
+    .hero { padding: 80px 2rem 60px; }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); }
+    .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .seminar-grid { grid-template-columns: 1fr; }
+    .subsidy-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 1.5rem; }
+    .hero { padding: 70px 1.5rem 50px; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .about-highlights { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .header-inner { padding: 0 1.5rem; }
+    .hero-btns { flex-direction: column; }
+    .btn { text-align: center; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">メインコンテンツへスキップ</a>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="NPO法人ATACひろしま トップページ">
+      <div class="logo-mark" aria-hidden="true">A</div>
+      <div class="logo-text">
+        <span class="logo-en">ATAC Hiroshima</span>
+        <span class="logo-ja">NPO法人 ATACひろしま</span>
+      </div>
+    </a>
+    <nav aria-label="グローバルナビゲーション">
+      <a href="#services">事業内容</a>
+      <a href="#seminar">セミナー</a>
+      <a href="members.html">会員紹介</a>
+      <a href="#about">法人概要</a>
+      <a href="#news">お知らせ</a>
+      <a href="#contact" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <button class="hamburger" aria-label="メニューを開く" aria-expanded="false" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="モバイルナビゲーション">
+    <a href="#services">事業内容</a>
+    <a href="#seminar">セミナー</a>
+    <a href="members.html">会員紹介</a>
+    <a href="#about">法人概要</a>
+    <a href="#news">お知らせ</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<main id="main">
+<section class="hero" aria-label="メインビジュアル">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-accent" aria-hidden="true"></div>
+  <div class="hero-accent2" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-tag">Since 2009 — Hiroshima</span>
+      <h1>
+        中小企業の<em>技術力</em>と<br>
+        <em>経営革新</em>を<br>
+        スピーディに支援する。
+      </h1>
+      <p class="hero-desc">
+        NPO法人ATACひろしまは、高度な技術と経験を有する専門家が連携し、
+        新製品開発・生産性向上・人材育成・新事業開拓など、
+        中小企業が抱える経営課題の解決をコーディネートします。
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">
+          無料相談はこちら →
+        </a>
+        <a href="members.html" class="btn btn-outline">
+          会員紹介を見る
+        </a>
+      </div>
+
+      <div class="hero-stats" aria-label="法人実績">
+        <div class="hero-stat">
+          <div class="hero-stat-num">2009<span>年</span></div>
+          <div class="hero-stat-label">設立</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">8<span>講座</span></div>
+          <div class="hero-stat-label">2026年度開催予定</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">認定<span>済</span></div>
+          <div class="hero-stat-label">経営革新等支援機関</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right hero-right-panel" aria-label="最新のお知らせ">
+      <h3>最新のお知らせ</h3>
+      <ul class="news-list">
+        <li class="news-item">
+          <time class="news-date" datetime="2025-12-08">2025.12.08</time>
+          <a href="https://atac2009.com/info/keizaireport20251204.pdf" class="news-link" target="_blank" rel="noopener">
+            <span class="news-badge">メディア</span>新理事長の紹介記事が広島経済レポート（12/4号）に掲載されました
+          </a>
+        </li>
+        <li class="news-item">
+          <time class="news-date" datetime="2025-11-14">2025.11.14</time>
+          <a href="https://atac2009.com/info/keizaireport202511.pdf" class="news-link" target="_blank" rel="noopener">
+            <span class="news-badge">メディア</span>ATACひろしまの活動紹介が広島経済レポート（11/13号）に掲載されました
+          </a>
+        </li>
+        <li class="news-item">
+          <time class="news-date" datetime="2025-06-23">2025.06.23</time>
+          <a href="https://atac2009.com/taisyaku/taisyaku.pdf" class="news-link" target="_blank" rel="noopener">
+            <span class="news-badge">法人</span>2025年度通常総会を開催。新年度は理事7名・監事2名体制で事業計画を遂行します
+          </a>
+        </li>
+        <li class="news-item">
+          <time class="news-date" datetime="2024-04-07">2024.04.07</time>
+          <a href="#news" class="news-link">
+            <span class="news-badge">交流</span>2024年度ATAC交流会（広島・大阪・奈良）を奈良で開催しました
+          </a>
+        </li>
+      </ul>
+      <div class="hero-right-footer">
+        <a href="#news">すべてのお知らせを見る →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Services</span>
+      <h2 class="section-title">8つの事業領域で<br>中小企業の課題を解決</h2>
+      <p class="section-desc">知識・経験・ノウハウを活用し、地域の企業・団体が抱える課題の解決を、経営改革面から技術面まで幅広く支援します。不特定多数の市民・地域社会全体の利益の増進と活性化に寄与することを目的としています。</p>
+    </div>
+
+    <div class="services-grid">
+      <a href="https://atac2009.com/j1.html" class="service-card" target="_blank" rel="noopener">
+        <div class="service-icon" aria-hidden="true">📋</div>
+        <h3>事業概要</h3>
+        <p>ATACひろしまの主な事業の概要についてご説明します。</p>
+        <span class="service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://atac2009.com/j2.html" class="service-card" target="_blank" rel="noopener">
+        <div class="service-icon" aria-hidden="true">💡</div>
+        <h3>技術・経営コンサルタント事業</h3>
+        <p>経営面・技術面の両面から、スピーディな課題解決を支援します。</p>
+        <span class="service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://atac2009.com/j3.html" class="service-card" target="_blank" rel="noopener">
+        <div class="service-icon" aria-hidden="true">🔍</div>
+        <h3>市場調査事業</h3>
+        <p>要請テーマについて市場性調査・動向調査・助言などを実施します。</p>
+        <span class="service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://atac2009.com/j4.html" class="service-card" target="_blank" rel="noopener">
+        <div class="service-icon" aria-hidden="true">🔬</div>
+        <h3>技術調査・研究事業</h3>
+        <p>企業・大学の研究シーズをもとに、事業化への進捗支援や助言を行います。</p>
+        <span class="service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://atac2009.com/j6.html" class="service-card" target="_blank" rel="noopener">
+        <div class="service-icon" aria-hidden="true">👥</div>
+        <h3>職業能力開発支援事業</h3>
+        <p>人材育成・技能伝承など、実施企業のOB専門家を派遣して支援します。</p>
+        <span class="service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://atac2009.com/j7.html" class="service-card" target="_blank" rel="noopener">
+        <div class="service-icon" aria-hidden="true">🏆</div>
+        <h3>専門家の紹介事業</h3>
+        <p>高度技術者・技能者・スペシャリストをご紹介します。</p>
+        <span class="service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://atac2009.com/j8.html" class="service-card" target="_blank" rel="noopener">
+        <div class="service-icon" aria-hidden="true">🎤</div>
+        <h3>講演会・セミナー企画事業</h3>
+        <p>ものづくりを中心に、要請テーマに合わせた企画・講師派遣を行います。</p>
+        <span class="service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="http://atac2009.com/s1.html" class="service-card" target="_blank" rel="noopener">
+        <div class="service-icon" aria-hidden="true">🤖</div>
+        <h3>産業用ロボット活用支援</h3>
+        <p>製造現場の改善・自動化をサポート。SIer企業のご紹介も行います。</p>
+        <span class="service-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SEMINAR -->
+<section class="seminar" id="seminar">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Seminar</span>
+      <h2 class="section-title">2026年度 セミナー開催情報</h2>
+      <p class="section-desc">現在受講者を募集中のセミナーをご案内します。詳細・お申込みは各セミナーページをご確認ください。</p>
+    </div>
+
+    <div class="seminar-grid">
+      <a href="https://atac2009.com/seminar/2026excel.pdf" class="seminar-card" target="_blank" rel="noopener">
+        <div class="seminar-card-head">
+          <span class="seminar-tag">ビジネス基礎</span>
+          <span class="seminar-badge">募集中</span>
+        </div>
+        <div class="seminar-card-body">
+          <h3>Excel基礎徹底①</h3>
+          <p>業務効率化に直結するExcelの基礎知識から実践的な活用方法まで、ハンズオンで習得します。</p>
+          <div class="seminar-meta">
+            <div class="seminar-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              2026年度開催予定
+            </div>
+            <div class="seminar-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              詳細はPDFをご確認ください
+            </div>
+          </div>
+        </div>
+        <div class="seminar-cta">
+          <span>申込書・詳細を見る</span>
+          <span class="seminar-cta-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a href="https://atac2009.com/seminar/2026zumen.pdf" class="seminar-card" target="_blank" rel="noopener">
+        <div class="seminar-card-head">
+          <span class="seminar-tag">ものづくり技術</span>
+          <span class="seminar-badge">募集中</span>
+        </div>
+        <div class="seminar-card-body">
+          <h3>図面の読み解き方①</h3>
+          <p>機械図面の基礎から実際の読み方まで、ものづくりの現場で役立つ図面解読スキルを身につけます。</p>
+          <div class="seminar-meta">
+            <div class="seminar-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              2026年度開催予定
+            </div>
+          </div>
+        </div>
+        <div class="seminar-cta">
+          <span>申込書・詳細を見る</span>
+          <span class="seminar-cta-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a href="https://atac2009.com/seminar/2026hinshitu.pdf" class="seminar-card" target="_blank" rel="noopener">
+        <div class="seminar-card-head">
+          <span class="seminar-tag">品質管理</span>
+          <span class="seminar-badge">募集中</span>
+        </div>
+        <div class="seminar-card-body">
+          <h3>品質管理の基礎①</h3>
+          <p>製造現場における品質管理の考え方と実践手法を、わかりやすく丁寧に解説します。</p>
+          <div class="seminar-meta">
+            <div class="seminar-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              2026年度開催予定
+            </div>
+          </div>
+        </div>
+        <div class="seminar-cta">
+          <span>申込書・詳細を見る</span>
+          <span class="seminar-cta-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a href="https://atac2009.com/seminar/2026nenkan.pdf" class="seminar-card" target="_blank" rel="noopener">
+        <div class="seminar-card-head">
+          <span class="seminar-tag">年間スケジュール</span>
+        </div>
+        <div class="seminar-card-body">
+          <h3>2026年度 年間セミナー一覧</h3>
+          <p>2026年度は計8講座を開催予定。すべてのセミナーの日程・内容・申込方法をまとめた年間計画書です。</p>
+        </div>
+        <div class="seminar-cta">
+          <span>年間計画PDFを見る</span>
+          <span class="seminar-cta-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div>
+        <span class="section-label">About Us</span>
+        <h2 class="section-title">高度専門家集団による<br>中小企業支援コーディネート機構</h2>
+        <p class="section-desc">
+          NPO法人ATACひろしまは、機械加工・溶接・品質管理・IT・経営など
+          多彩な分野の高度技術者・経営専門家が連携するネットワーク組織です。
+          2009年の設立以来、広島を中心とした中小企業の経営革新を力強くサポートしてきました。
+        </p>
+        <p class="section-desc" style="margin-top:1rem;">
+          認定経営革新等支援機関として、補助金申請支援から技術コンサルティングまで、
+          ワンストップで対応できる体制を整えています。
+        </p>
+
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <div class="highlight-num">2009</div>
+            <div class="highlight-label">設立年</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-num">7<sup>名</sup></div>
+            <div class="highlight-label">理事</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-num">8<sup>講座</sup></div>
+            <div class="highlight-label">年間セミナー</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-num">認定</div>
+            <div class="highlight-label">経営革新等支援機関</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <ul class="feature-list">
+          <li class="feature-item">
+            <div class="feature-icon" aria-hidden="true">⚙️</div>
+            <div class="feature-text">
+              <h4>ものづくり技術支援</h4>
+              <p>機械加工・溶接・NC加工・射出成形・金型など、製造現場のあらゆる技術課題に対応します。</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <div class="feature-text">
+              <h4>経営・IT化支援</h4>
+              <p>収益改善・IT化・新規事業開拓など、経営面のスピーディな課題解決をサポートします。</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-icon" aria-hidden="true">🎓</div>
+            <div class="feature-text">
+              <h4>人材育成・技能伝承</h4>
+              <p>OB専門家の派遣により、現場に即した実践的な人材育成と技能伝承を支援します。</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-icon" aria-hidden="true">🏛️</div>
+            <div class="feature-text">
+              <h4>補助金申請支援</h4>
+              <p>ものづくり補助金・事業再構築補助金など各種補助金の申請を認定支援機関として支援します。</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-icon" aria-hidden="true">📏</div>
+            <div class="feature-text">
+              <h4>計測器校正技術</h4>
+              <p>計測器の校正技術者をスタッフとして随時募集中。専門スキルを活かしてNPO活動に参加できます。</p>
+            </div>
+          </li>
+        </ul>
+        <div style="margin-top:1.5rem;">
+          <a href="https://atac2009.com/Doc/hpkaiinbosyu.pdf" class="btn btn-primary" target="_blank" rel="noopener" style="font-size:13px;">
+            会員募集中 — 詳細を見る →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERS BANNER -->
+<section style="background:var(--cream);padding:64px 2rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="background:var(--white);border:1px solid var(--gray-100);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:280px;">
+
+      <!-- 左：テキスト -->
+      <div style="padding:3rem;display:flex;flex-direction:column;justify-content:center;">
+        <span style="display:inline-block;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px;">Members</span>
+        <h2 style="font-family:'Noto Serif JP',serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;color:var(--navy);line-height:1.45;margin-bottom:1rem;">
+          多彩な専門家が<br>ワンチームで支援します
+        </h2>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:1.75rem;">
+          機械加工・溶接・品質管理・IT・経営・ロボット・計測など、異なる専門分野のプロフェッショナルが連携。貴社の課題に最適な専門家をコーディネートします。
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="members.html"
+            style="display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:12px 24px;border-radius:4px;font-size:14px;font-weight:700;text-decoration:none;transition:background 0.2s;"
+            onmouseover="this.style.background='var(--navy-light)'" onmouseout="this.style.background='var(--navy)'">
+            会員一覧を見る →
+          </a>
+          <a href="https://atac2009.com/Doc/hpkaiinbosyu.pdf" target="_blank" rel="noopener"
+            style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--accent);border:1px solid var(--accent);padding:12px 24px;border-radius:4px;font-size:14px;font-weight:700;text-decoration:none;">
+            会員募集中
+          </a>
+        </div>
+      </div>
+
+      <!-- 右：専門分野タグ一覧 -->
+      <div style="background:var(--navy);padding:3rem;display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+        <p style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">専門分野一覧</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="members.html?filter=mech" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);padding:9px 16px;border-radius:24px;font-size:13px;text-decoration:none;transition:background 0.2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            ⚙️ 機械加工
+          </a>
+          <a href="members.html?filter=weld" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);padding:9px 16px;border-radius:24px;font-size:13px;text-decoration:none;transition:background 0.2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            🔥 溶接・成形
+          </a>
+          <a href="members.html?filter=quality" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);padding:9px 16px;border-radius:24px;font-size:13px;text-decoration:none;transition:background 0.2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            ✅ 品質管理
+          </a>
+          <a href="members.html?filter=it" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);padding:9px 16px;border-radius:24px;font-size:13px;text-decoration:none;transition:background 0.2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            💻 IT・デジタル
+          </a>
+          <a href="members.html?filter=mgmt" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);padding:9px 16px;border-radius:24px;font-size:13px;text-decoration:none;transition:background 0.2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            📊 経営・補助金
+          </a>
+          <a href="members.html?filter=robot" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);padding:9px 16px;border-radius:24px;font-size:13px;text-decoration:none;transition:background 0.2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            🤖 ロボット
+          </a>
+          <a href="members.html?filter=measure" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);padding:9px 16px;border-radius:24px;font-size:13px;text-decoration:none;transition:background 0.2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            📏 計測・校正
+          </a>
+        </div>
+        <p style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:0.5rem;">
+          各専門分野をクリックすると絞り込み表示されます
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SUBSIDIES -->
+<section class="subsidies" id="subsidies">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Subsidies & Links</span>
+      <h2 class="section-title">補助金・行政機関情報</h2>
+      <p class="section-desc">ATACひろしまが関連・連携する補助金制度や行政機関の情報をご案内します。</p>
+    </div>
+
+    <div class="subsidy-grid">
+      <div class="subsidy-card">
+        <h3>ものづくり補助金</h3>
+        <p>全国中小企業団体中央会が実施する、ものづくり・商業・サービス生産性向上促進補助金です。</p>
+        <a href="http://portal.monodukuri-hojo.jp/" class="subsidy-link" target="_blank" rel="noopener">
+          詳細を見る →
+        </a>
+      </div>
+      <div class="subsidy-card">
+        <h3>事業再構築補助金</h3>
+        <p>経済産業省・中小企業庁が実施する、新分野展開・業態転換・事業転換等を支援する補助金です。</p>
+        <a href="https://jigyou-saikouchiku.go.jp" class="subsidy-link" target="_blank" rel="noopener">
+          詳細を見る →
+        </a>
+      </div>
+      <div class="subsidy-card">
+        <h3>新事業進出補助金</h3>
+        <p>経済産業省・中小企業庁による、中小企業の新事業・新市場への進出を支援する補助金です。</p>
+        <a href="https://shinjigyou-shinshutsu.smrj.go.jp" class="subsidy-link" target="_blank" rel="noopener">
+          詳細を見る →
+        </a>
+      </div>
+      <div class="subsidy-card">
+        <h3>省エネ診断・省エネ支援</h3>
+        <p>経済産業省・資源エネルギー庁が実施する、工場・事業場の省エネ化を支援する各種制度です。</p>
+        <a href="https://sii.or.jp" class="subsidy-link" target="_blank" rel="noopener">
+          詳細を見る →
+        </a>
+      </div>
+      <div class="subsidy-card">
+        <h3>広島県中小企業団体中央会</h3>
+        <p>広島県内の中小企業者で組織された団体の連合組織。各種支援・情報提供を行っています。</p>
+        <a href="http://www.chuokai-hiroshima.or.jp/" class="subsidy-link" target="_blank" rel="noopener">
+          詳細を見る →
+        </a>
+      </div>
+      <div class="subsidy-card">
+        <h3>ロボット活用ナビ</h3>
+        <p>日本ロボット工業会による、産業用ロボットの活用事例や導入情報をまとめたポータルサイトです。</p>
+        <a href="http://robo-navi.com/" class="subsidy-link" target="_blank" rel="noopener">
+          詳細を見る →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news-section" id="news">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">News</span>
+      <h2 class="section-title">お知らせ・活動報告</h2>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-card-meta">
+          <time class="news-card-date" datetime="2025-12-08">2025年12月8日</time>
+          <span class="news-card-tag">メディア掲載</span>
+        </div>
+        <h3><a href="https://atac2009.com/info/keizaireport20251204.pdf" style="color:inherit;text-decoration:none;" target="_blank" rel="noopener">新理事長の紹介記事が広島経済レポート（12/4号）に掲載されました</a></h3>
+        <p>ATACひろしまの新しい理事長に関する紹介記事が広島経済レポートに掲載されました。</p>
+      </div>
+      <div class="news-card">
+        <div class="news-card-meta">
+          <time class="news-card-date" datetime="2025-11-14">2025年11月14日</time>
+          <span class="news-card-tag">メディア掲載</span>
+        </div>
+        <h3><a href="https://atac2009.com/info/keizaireport202511.pdf" style="color:inherit;text-decoration:none;" target="_blank" rel="noopener">ATACひろしまの活動紹介記事が広島経済レポート（11/13号）に掲載されました</a></h3>
+        <p>当法人の活動状況について広島経済レポートに掲載されました。</p>
+      </div>
+      <div class="news-card">
+        <div class="news-card-meta">
+          <time class="news-card-date" datetime="2025-06-23">2025年6月23日</time>
+          <span class="news-card-tag">法人情報</span>
+        </div>
+        <h3><a href="https://atac2009.com/taisyaku/taisyaku.pdf" style="color:inherit;text-decoration:none;" target="_blank" rel="noopener">2025年度通常総会を開催しました</a></h3>
+        <p>新年度は理事7名、監事2名体制で事業計画を遂行します。貸借対照表の公告はリンクよりご確認ください。</p>
+      </div>
+      <div class="news-card">
+        <div class="news-card-meta">
+          <time class="news-card-date" datetime="2024-04-07">2024年4月7日</time>
+          <span class="news-card-tag">交流会</span>
+        </div>
+        <h3>2024年度ATAC交流会（広島・大阪・奈良）を奈良で開催しました</h3>
+        <p>今後は奈良・大阪・広島の順に毎年持ち回りで開催予定です。</p>
+      </div>
+      <div class="news-card">
+        <div class="news-card-meta">
+          <time class="news-card-date" datetime="2023-07-27">2023年7月27日</time>
+          <span class="news-card-tag">メディア掲載</span>
+        </div>
+        <h3><a href="https://atac2009.com/info/hiroshimakeizai20230727.pdf" style="color:inherit;text-decoration:none;" target="_blank" rel="noopener">活動紹介記事が広島経済レポート（7/27号）に掲載されました</a></h3>
+        <p>当法人の活動が広島経済レポートに紹介されました。</p>
+      </div>
+      <div class="news-card">
+        <div class="news-card-meta">
+          <time class="news-card-date" datetime="2023-10-03">2023年10月3日</time>
+          <span class="news-card-tag">交流会</span>
+        </div>
+        <h3>ATAC交流会（広島・大阪・奈良）を4年ぶりに広島で開催しました</h3>
+        <p>コロナ禍で延期していた交流会を再開。今後は毎年持ち回りでの開催を予定しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <span class="section-label">Contact</span>
+        <h2>お気軽にご相談ください</h2>
+        <p>技術課題・経営課題・人材育成・補助金申請など、まずはお気軽にお問い合わせください。専門担当者が迅速にご対応いたします。</p>
+
+        <ul class="contact-details">
+          <li class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">📍</div>
+            <div class="contact-detail-text">
+              <dt>所在地</dt>
+              <dd>〒733-0013<br>広島市西区横川新町8-25<br>広島県鋳物会館ビル4F</dd>
+            </div>
+          </li>
+          <li class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">🚶</div>
+            <div class="contact-detail-text">
+              <dt>アクセス</dt>
+              <dd>JR横川駅 南口より約200m（徒歩5分）</dd>
+            </div>
+          </li>
+          <li class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">📞</div>
+            <div class="contact-detail-text">
+              <dt>TEL &amp; FAX</dt>
+              <dd><a href="tel:0501160-6893" style="color:var(--steel);">050-1160-6893</a></dd>
+            </div>
+          </li>
+          <li class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">📧</div>
+            <div class="contact-detail-text">
+              <dt>お問い合わせフォーム</dt>
+              <dd><a href="https://atac2009.com/mailf.html" style="color:var(--steel);">オンラインフォームはこちら</a></dd>
+            </div>
+          </li>
+          <li class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">📰</div>
+            <div class="contact-detail-text">
+              <dt>メールマガジン</dt>
+              <dd><a href="https://atac2009.com/mm.html" style="color:var(--steel);">メルマガ登録はこちら</a></dd>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-form">
+        <h3>お問い合わせフォーム</h3>
+        <form action="https://atac2009.com/mailf.html" method="get" onsubmit="window.open('https://atac2009.com/mailf.html','_blank'); return false;">
+          <div class="form-group">
+            <label for="company">会社名・団体名 <span aria-hidden="true">*</span></label>
+            <input type="text" id="company" name="company" placeholder="株式会社〇〇" required>
+          </div>
+          <div class="form-group">
+            <label for="name">お名前 <span aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" placeholder="山田 太郎" required>
+          </div>
+          <div class="form-group">
+            <label for="category">お問い合わせ種別</label>
+            <select id="category" name="category">
+              <option value="">選択してください</option>
+              <option value="consult">技術・経営コンサルティング</option>
+              <option value="seminar">セミナー・研修</option>
+              <option value="subsidy">補助金申請支援</option>
+              <option value="robot">産業用ロボット活用</option>
+              <option value="member">会員加入</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">お問い合わせ内容 <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" placeholder="ご相談内容をご記入ください。" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            お問い合わせページへ →
+          </button>
+          <p style="font-size:11px;color:var(--gray-300);margin-top:8px;text-align:center;">
+            ※ 送信後、公式お問い合わせフォームに移動します
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/" class="logo" style="margin-bottom:1rem;display:inline-flex;" aria-label="NPO法人ATACひろしま トップページ">
+        <div class="logo-mark" aria-hidden="true">A</div>
+        <div class="logo-text">
+          <span class="logo-en">ATAC Hiroshima</span>
+          <span class="logo-ja">NPO法人 ATACひろしま</span>
+        </div>
+      </a>
+      <p>高度な技術と経験を有する専門家相互の協力により、中小企業が抱える経営革新諸問題の解決を支援するコーディネート機構です。</p>
+    </div>
+    <div class="footer-nav">
+      <h4>事業内容</h4>
+      <ul>
+        <li><a href="https://atac2009.com/j1.html" target="_blank" rel="noopener">事業概要</a></li>
+        <li><a href="https://atac2009.com/j2.html" target="_blank" rel="noopener">技術・経営コンサルタント</a></li>
+        <li><a href="https://atac2009.com/j3.html" target="_blank" rel="noopener">市場調査</a></li>
+        <li><a href="https://atac2009.com/j6.html" target="_blank" rel="noopener">職業能力開発支援</a></li>
+        <li><a href="https://atac2009.com/j8.html" target="_blank" rel="noopener">講演会・セミナー</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>セミナー</h4>
+      <ul>
+        <li><a href="https://atac2009.com/seminar/2026nenkan.pdf" target="_blank" rel="noopener">2026年度セミナー一覧</a></li>
+        <li><a href="https://atac2009.com/seminar/2026excel.pdf" target="_blank" rel="noopener">Excel基礎徹底</a></li>
+        <li><a href="https://atac2009.com/seminar/2026zumen.pdf" target="_blank" rel="noopener">図面の読み解き方</a></li>
+        <li><a href="https://atac2009.com/seminar/2026hinshitu.pdf" target="_blank" rel="noopener">品質管理の基礎</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>その他・リンク</h4>
+      <ul>
+        <li><a href="https://atac2009.com/access.html" target="_blank" rel="noopener">アクセス</a></li>
+        <li><a href="https://atac2009.com/mm.html" target="_blank" rel="noopener">メルマガ登録</a></li>
+        <li><a href="https://atac2009.com/Doc/hpkaiinbosyu.pdf" target="_blank" rel="noopener">会員募集</a></li>
+        <li><a href="https://atac2009.com/mailf.html" target="_blank" rel="noopener">お問い合わせ</a></li>
+        <li><a href="#privacy">プライバシーポリシー</a></li>
+      </ul>
+      <h4 style="margin-top:1.5rem;">事業連携先</h4>
+      <ul>
+        <li><a href="http://www.atac-pro.com/" target="_blank" rel="noopener">(財)大阪科学技術センターATAC</a></li>
+        <li><a href="http://www.atacmate-nara.net/" target="_blank" rel="noopener">NPO法人 ATACMATE奈良</a></li>
+      </ul>
+      <h4 style="margin-top:1.5rem;">関係機関</h4>
+      <ul>
+        <li><a href="http://www.chuokai-hiroshima.or.jp/" target="_blank" rel="noopener">広島県中小企業団体中央会</a></li>
+        <li><a href="http://www.city.hiroshima.lg.jp/www/contents/1347343874305/index.html" target="_blank" rel="noopener">広島市中小企業支援ページ</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PRIVACY POLICY -->
+  <div id="privacy" style="max-width:1200px;margin:0 auto;padding:3rem 2rem;border-top:1px solid rgba(255,255,255,0.06);">
+    <h3 style="font-size:14px;color:rgba(255,255,255,0.5);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;">Privacy Policy — プライバシーポリシー</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;">
+      <div>
+        <h4 style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:8px;">個人情報の収集について</h4>
+        <p style="font-size:12px;color:rgba(255,255,255,0.35);line-height:1.8;">当法人では、お問い合わせ時およびサービスお申し込み時に必要な範囲で個人情報を収集することがあります。</p>
+      </div>
+      <div>
+        <h4 style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:8px;">個人情報の利用目的</h4>
+        <p style="font-size:12px;color:rgba(255,255,255,0.35);line-height:1.8;">収集した個人情報は、お客様への連絡、お問い合わせへの回答、およびサービス提供の目的のみに利用いたします。</p>
+      </div>
+      <div>
+        <h4 style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:8px;">第三者への提供について</h4>
+        <p style="font-size:12px;color:rgba(255,255,255,0.35);line-height:1.8;">ご本人の同意がある場合、官公署からの要請、または法律の適用を受ける場合を除き、第三者への開示・提供は行いません。</p>
+      </div>
+      <div>
+        <h4 style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:8px;">開示・訂正等のお問い合わせ</h4>
+        <p style="font-size:12px;color:rgba(255,255,255,0.35);line-height:1.8;">ご本人からの自己情報の開示・訂正・削除等のお求めには確実に応じます。<br>TEL&amp;FAX：050-1160-6893</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2009–2026 NPO法人 ATACひろしま. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://atac2009.com/taisyaku/taisyaku.pdf" target="_blank" rel="noopener">貸借対照表</a>
+      <a href="https://atac2009.com/access.html" target="_blank" rel="noopener">アクセス</a>
+      <a href="#privacy">プライバシーポリシー</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', function() {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    hamburger.querySelectorAll('span')[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+    hamburger.querySelectorAll('span')[1].style.opacity = isOpen ? '0' : '1';
+    hamburger.querySelectorAll('span')[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
+  });
+
+  mobileNav.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      mobileNav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.querySelectorAll('span').forEach(function(s) { s.style.transform = ''; s.style.opacity = '1'; });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NPO法人ATACひろしまの正会員紹介ページ。機械加工・溶接・品質管理・IT・経営・省エネなど多彩な分野の専門家23名をご紹介します。">
+<title>正会員紹介 | NPO法人 ATACひろしま</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:#1a2744; --navy-mid:#243360; --navy-light:#2e4080;
+  --steel:#4a6fa5; --sky:#c8dff5;
+  --accent:#e05c2a; --accent-light:#f08060; --gold:#c9a84c;
+  --cream:#f8f5f0; --white:#ffffff;
+  --gray-50:#f7f7f6; --gray-100:#eeede8; --gray-200:#d8d7d0;
+  --gray-300:#bbbab3; --gray-500:#7a7972; --gray-900:#1a1a19;
+  --text:#1a2744; --text-muted:#5a6070;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased}
+.skip-link{position:absolute;top:-100px;left:1rem;z-index:9999;background:var(--accent);color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;font-size:14px;transition:top .2s}
+.skip-link:focus{top:1rem}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(26,39,68,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
+.logo-mark{width:40px;height:40px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:18px;color:#fff;flex-shrink:0}
+.logo-text{display:flex;flex-direction:column;line-height:1.2}
+.logo-en{font-family:'DM Serif Display',serif;font-size:15px;letter-spacing:.05em;color:var(--white)}
+.logo-ja{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.1em}
+nav a{color:rgba(255,255,255,.75);text-decoration:none;font-size:13.5px;letter-spacing:.05em;padding:8px 14px;transition:color .2s;border-radius:4px}
+nav a:hover{color:var(--white);background:rgba(255,255,255,.08)}
+nav a.active{color:var(--white)}
+.nav-cta{margin-left:8px;background:var(--accent)!important;color:#fff!important;padding:8px 18px!important;border-radius:4px!important;font-weight:500}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
+.mobile-nav{display:none;flex-direction:column;background:var(--navy);padding:0 0 1rem}
+.mobile-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;padding:14px 2rem;border-bottom:1px solid rgba(255,255,255,.06);display:block}
+.mobile-nav.open{display:flex}
+
+/* PAGE HERO */
+.page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 60%,#1e3a6e 100%);padding:72px 2rem 60px;position:relative;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:60px 60px}
+.page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.breadcrumb{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.breadcrumb a{color:rgba(255,255,255,.4);text-decoration:none}
+.breadcrumb a:hover{color:var(--gold)}
+.hero-pill{display:inline-block;background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.4);color:var(--gold);font-size:11px;letter-spacing:.15em;padding:4px 14px;border-radius:20px;margin-bottom:1rem;text-transform:uppercase}
+.page-hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(24px,3.5vw,38px);font-weight:700;color:var(--white);line-height:1.4;margin-bottom:.75rem}
+.page-hero-desc{font-size:14px;color:rgba(255,255,255,.55);line-height:1.8;max-width:540px}
+.hero-stats{display:flex;gap:2.5rem;align-items:flex-end;flex-shrink:0}
+.stat-item{text-align:right}
+.stat-num{font-family:'DM Serif Display',serif;font-size:44px;color:var(--white);line-height:1}
+.stat-num span{font-size:18px;color:var(--gold)}
+.stat-label{font-size:11px;color:rgba(255,255,255,.4)}
+
+/* PRESIDENT */
+.president-section{background:var(--cream);border-bottom:1px solid var(--gray-100)}
+.president-inner{max-width:1200px;margin:0 auto;padding:3rem 2rem;display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:start}
+.pres-photo{width:140px;height:140px;border-radius:10px;object-fit:cover;object-position:top;flex-shrink:0;border:3px solid var(--white);box-shadow:0 4px 16px rgba(26,39,68,.12)}
+.pres-photo-ph{width:140px;height:140px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:40px;color:#fff;flex-shrink:0}
+.sec-label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+.pres-name{font-family:'Noto Serif JP',serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.pres-role{font-size:13px;color:var(--text-muted);margin-bottom:1rem}
+.pres-msg{font-size:14px;color:var(--text-muted);line-height:1.95}
+.pres-mission{margin-top:1.5rem;padding:1.25rem 1.5rem;background:var(--white);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+.pres-mission h3{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:.75rem}
+.pres-mission ol{padding-left:1.25rem}
+.pres-mission li{font-size:13px;color:var(--text-muted);line-height:1.8}
+
+/* OFFICERS */
+.officers-section{background:var(--white);border-bottom:1px solid var(--gray-100)}
+.officers-inner{max-width:1200px;margin:0 auto;padding:3rem 2rem}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;color:var(--navy);line-height:1.4;margin-bottom:2rem}
+.officers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.officer-card{display:flex;align-items:center;gap:14px;background:var(--gray-50);border:1px solid var(--gray-100);border-radius:10px;padding:1rem 1.25rem}
+.off-photo{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;flex-shrink:0;border:2px solid var(--white)}
+.off-photo-ph{width:56px;height:56px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:20px;color:#fff;flex-shrink:0}
+.off-role{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+.off-name{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.off-origin{font-size:11px;color:var(--text-muted);line-height:1.5}
+
+/* FILTER */
+.filter-bar{background:var(--white);border-bottom:1px solid var(--gray-100);position:sticky;top:68px;z-index:90}
+.filter-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
+.filter-inner::-webkit-scrollbar{display:none}
+.fbtn{display:flex;align-items:center;gap:6px;padding:14px 15px;font-size:13px;font-weight:500;color:var(--text-muted);background:none;border:none;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;font-family:inherit}
+.fbtn:hover{color:var(--navy)}
+.fbtn.active{color:var(--navy);border-bottom-color:var(--accent)}
+.fbtn .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;background:var(--gray-100);color:var(--gray-500);border-radius:10px;font-size:11px;font-weight:700;transition:background .2s,color .2s}
+.fbtn.active .cnt{background:var(--navy);color:#fff}
+
+/* SEARCH */
+.search-wrap{max-width:1200px;margin:0 auto;padding:1.5rem 2rem 0}
+.search-box{display:flex;align-items:center;gap:10px;background:var(--gray-50);border:1px solid var(--gray-100);border-radius:8px;padding:0 14px;max-width:380px}
+.search-box svg{width:16px;height:16px;color:var(--gray-300);flex-shrink:0}
+.search-input{border:none;background:none;padding:10px 0;font-size:14px;font-family:inherit;color:var(--text);width:100%;outline:none}
+.search-input::placeholder{color:var(--gray-300)}
+
+/* MEMBERS */
+.members-wrap{max-width:1200px;margin:0 auto;padding:1.5rem 2rem 5rem}
+.result-count{font-size:13px;color:var(--text-muted);margin-bottom:1.5rem}
+.result-count strong{color:var(--navy);font-weight:700}
+.members-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+
+/* CARD */
+.member-card{background:var(--white);border:1px solid var(--gray-100);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
+.member-card:hover{box-shadow:0 10px 40px rgba(26,39,68,.12);transform:translateY(-4px)}
+.card-top{padding:1.5rem 1.5rem 1rem;display:flex;gap:1.1rem;align-items:flex-start}
+.m-photo{width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:top;flex-shrink:0;border:2px solid var(--gray-100)}
+.m-photo-ph{width:72px;height:72px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:26px;color:#fff;flex-shrink:0}
+.m-head{flex:1;min-width:0}
+.honor-badge{display:inline-block;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold);font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700;letter-spacing:.05em;margin-bottom:5px}
+.m-name{font-family:'Noto Serif JP',serif;font-size:17px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:3px}
+.m-origin{font-size:12px;color:var(--text-muted);margin-bottom:7px;line-height:1.55}
+.m-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:10px;font-weight:500;white-space:nowrap}
+.tag-mech{background:#deeaf7;color:#185FA5}
+.tag-weld{background:#fde8dd;color:#993C1D}
+.tag-quality{background:#eaf3de;color:#3B6D11}
+.tag-it{background:#EEEDFE;color:#534AB7}
+.tag-mgmt{background:#faeeda;color:#854F0B}
+.tag-energy{background:#e1f5ee;color:#0F6E56}
+.tag-material{background:#fbeaf0;color:#993556}
+.tag-other{background:#F1EFE8;color:#5F5E5A}
+
+.card-body{padding:0 1.5rem 1rem;flex:1}
+.m-expertise{font-size:13.5px;color:var(--text-muted);line-height:1.85}
+.m-expertise strong{color:var(--navy);font-size:11px;letter-spacing:.08em;display:block;margin-bottom:3px}
+
+.card-qual{padding:.9rem 1.5rem;border-top:1px solid var(--gray-100);background:var(--gray-50)}
+.qual-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-300);margin-bottom:5px;font-weight:700}
+.qual-text{font-size:12px;color:var(--text-muted);line-height:1.7}
+
+.card-footer{padding:.875rem 1.5rem;border-top:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+.m-location{font-size:12px;color:var(--gray-300);display:flex;align-items:center;gap:5px}
+.m-location svg{width:13px;height:13px}
+.contact-btn{display:inline-flex;align-items:center;gap:5px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:7px 14px;border-radius:5px;text-decoration:none;transition:background .2s}
+.contact-btn:hover{background:var(--navy-light)}
+
+.no-results{grid-column:1/-1;text-align:center;padding:5rem 2rem;display:none}
+.no-results.show{display:block}
+.no-results p{font-size:15px;color:var(--text-muted)}
+
+/* RECRUIT */
+.recruit{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:60px 2rem}
+.recruit-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.recruit h2{font-family:'Noto Serif JP',serif;font-size:24px;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.recruit p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.8}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);padding:13px 28px;border-radius:4px;font-size:14px;font-weight:700;text-decoration:none;transition:opacity .2s,transform .2s}
+.btn-gold:hover{opacity:.9;transform:translateY(-2px)}
+.btn-ow{display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.3);padding:13px 28px;border-radius:4px;font-size:14px;font-weight:500;text-decoration:none;transition:all .2s}
+.btn-ow:hover{background:rgba(255,255,255,.08)}
+
+/* FOOTER */
+footer{background:var(--gray-900);color:rgba(255,255,255,.5)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.footer-copy{font-size:12px}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none}
+.footer-links a:hover{color:rgba(255,255,255,.6)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.member-card{animation:fadeUp .35s ease both}
+
+@media(max-width:900px){nav{display:none}.hamburger{display:flex}.hero-stats{display:none}.president-inner{grid-template-columns:1fr}}
+@media(max-width:600px){.members-grid{grid-template-columns:1fr}.page-hero,.officers-inner,.president-inner,.search-wrap,.members-wrap{padding-left:1.5rem;padding-right:1.5rem}.fbtn{padding:12px 10px;font-size:12px}.recruit-inner{flex-direction:column}.footer-bottom{flex-direction:column;gap:1rem;text-align:center}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">メインコンテンツへスキップ</a>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo" aria-label="NPO法人ATACひろしま トップページ">
+      <div class="logo-mark" aria-hidden="true">A</div>
+      <div class="logo-text">
+        <span class="logo-en">ATAC Hiroshima</span>
+        <span class="logo-ja">NPO法人 ATACひろしま</span>
+      </div>
+    </a>
+    <nav aria-label="グローバルナビゲーション">
+      <a href="index.html#services">事業内容</a>
+      <a href="index.html#seminar">セミナー</a>
+      <a href="members.html" class="active">会員紹介</a>
+      <a href="index.html#about">法人概要</a>
+      <a href="index.html#news">お知らせ</a>
+      <a href="index.html#contact" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <button class="hamburger" aria-label="メニューを開く" aria-expanded="false" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html#services">事業内容</a>
+    <a href="index.html#seminar">セミナー</a>
+    <a href="members.html">会員紹介</a>
+    <a href="index.html#about">法人概要</a>
+    <a href="index.html#news">お知らせ</a>
+    <a href="index.html#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="page-hero-inner">
+    <div>
+      <div class="breadcrumb"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>正会員紹介</span></div>
+      <div class="hero-pill">Members</div>
+      <h1>正会員紹介</h1>
+      <p class="page-hero-desc">大手製造業・大学・研究機関で活躍してきた専門家が集結。50音順に掲載しています。</p>
+    </div>
+    <div class="hero-stats" aria-label="会員統計">
+      <div class="stat-item"><div class="stat-num">23<span>名</span></div><div class="stat-label">正会員数</div></div>
+      <div class="stat-item"><div class="stat-num">4<span>名</span></div><div class="stat-label">名誉会員</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 理事長挨拶 -->
+<div class="president-section">
+  <div class="president-inner">
+    <img src="https://atac2009.com/Member/hiraoka.PNG" alt="理事長 平岡比呂志" class="pres-photo"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="pres-photo-ph" style="display:none">平</div>
+    <div>
+      <div class="sec-label">理事長挨拶</div>
+      <div class="pres-name">平岡 比呂志</div>
+      <div class="pres-role">NPO法人ATACひろしま 理事長</div>
+      <p class="pres-msg">ATACひろしまは、主に技術系企業退職者の知見を活用し、中小企業が抱える各種経営面での課題解決を支援する団体です。企業間の競争は目に見えないけれども世界レベルに拡大しています。価格競争では中国や名古屋地区には勝てないなど、現状のままで何も対策を取らないとジリ貧になってしまいます。とは言えいきなりDXとか新規事業立ち上げ等の流行言葉に流されては何も進みません。ATACひろしまは、中小企業が多くの外国人労働者やパート社員を雇用している状況をしっかり認識した上で、まずは企業の基礎力である整理整頓（2S）、生産管理（計画・進捗・在庫）、原価管理（集計・月次・システム）、人材育成（現場・設計）、経営計画立案（利益）、技術支援（設計・解析）等の向上を共に取り組みます。お困り事などありましたらお気軽に相談してください。</p>
+      <div class="pres-mission">
+        <h3>ATACひろしまの使命</h3>
+        <ol>
+          <li>御社の直面する課題のスピーディな解決を支援します</li>
+          <li>御社の将来の活性化の方向性を提案します</li>
+          <li>人材育成・能力開発などの御社の将来布石を推進します</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 役員 -->
+<div class="officers-section">
+  <div class="officers-inner">
+    <div class="sec-label">Officers</div>
+    <h2 class="sec-title">役員紹介</h2>
+    <div class="officers-grid">
+      <div class="officer-card">
+        <img src="https://atac2009.com/Member/hiraoka.PNG" alt="" class="off-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="off-photo-ph" style="display:none">平</div>
+        <div><div class="off-role">理事長</div><div class="off-name">平岡 比呂志</div><div class="off-origin">マツダ・トーヨーエイテック出身<br>工作機械開発・設計、広島市ものづくり支援課</div></div>
+      </div>
+      <div class="officer-card">
+        <img src="https://atac2009.com/Member/takeshita.png" alt="" class="off-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="off-photo-ph" style="display:none">竹</div>
+        <div><div class="off-role">副理事長</div><div class="off-name">竹下 仁</div><div class="off-origin">マツダ出身<br>シャシー設計・商品本部長・倉敷化工㈱代表</div></div>
+      </div>
+      <div class="officer-card">
+        <img src="https://atac2009.com/Member/kobayashi.jpg" alt="" class="off-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="off-photo-ph" style="display:none">小</div>
+        <div><div class="off-role">理事（事務局長）</div><div class="off-name">小林 利隆</div><div class="off-origin">トーヨーエイテック㈱出身<br>工作機械の開発・設計・品質保証</div></div>
+      </div>
+      <div class="officer-card">
+        <img src="https://atac2009.com/Member/murakami.jpg" alt="" class="off-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="off-photo-ph" style="display:none">村</div>
+        <div><div class="off-role">理事</div><div class="off-name">村上 敏彦</div><div class="off-origin">マツダ・トーヨーエイテック出身<br>工作機械組み立て・技能者育成指導</div></div>
+      </div>
+      <div class="officer-card">
+        <img src="https://atac2009.com/Member/ono.jpg" alt="" class="off-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="off-photo-ph" style="display:none">小</div>
+        <div><div class="off-role">理事</div><div class="off-name">小野 守章</div><div class="off-origin">JFEスチール出身<br>溶接技術・鉄鋼材料・溶接構造強度評価</div></div>
+      </div>
+      <div class="officer-card">
+        <img src="https://atac2009.com/Member/shigenaga.png" alt="" class="off-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="off-photo-ph" style="display:none">重</div>
+        <div><div class="off-role">理事</div><div class="off-name">重永 信</div><div class="off-origin">マツダ出身<br>現場改善・VE指導・補助金申請支援</div></div>
+      </div>
+      <div class="officer-card">
+        <img src="https://atac2009.com/Member/taniguchi.PNG" alt="" class="off-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="off-photo-ph" style="display:none">谷</div>
+        <div><div class="off-role">監事</div><div class="off-name">谷口 豪</div><div class="off-origin">カルビー出身<br>工場管理・物流管理・改善指導</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- フィルター -->
+<div class="filter-bar" role="navigation" aria-label="専門分野フィルター">
+  <div class="filter-inner">
+    <button class="fbtn active" data-filter="all" aria-pressed="true">すべて <span class="cnt" id="cnt-all">23</span></button>
+    <button class="fbtn" data-filter="mech" aria-pressed="false">機械・設計 <span class="cnt" id="cnt-mech">0</span></button>
+    <button class="fbtn" data-filter="weld" aria-pressed="false">溶接・材料 <span class="cnt" id="cnt-weld">0</span></button>
+    <button class="fbtn" data-filter="quality" aria-pressed="false">品質管理 <span class="cnt" id="cnt-quality">0</span></button>
+    <button class="fbtn" data-filter="it" aria-pressed="false">IT・システム <span class="cnt" id="cnt-it">0</span></button>
+    <button class="fbtn" data-filter="mgmt" aria-pressed="false">経営・補助金 <span class="cnt" id="cnt-mgmt">0</span></button>
+    <button class="fbtn" data-filter="energy" aria-pressed="false">省エネ・環境 <span class="cnt" id="cnt-energy">0</span></button>
+    <button class="fbtn" data-filter="material" aria-pressed="false">材料・研究 <span class="cnt" id="cnt-material">0</span></button>
+  </div>
+</div>
+
+<!-- 検索 -->
+<div class="search-wrap">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="search" class="search-input" id="searchInput" placeholder="名前・専門・出身企業で検索…" aria-label="会員を検索">
+  </div>
+</div>
+
+<main id="main">
+<div class="members-wrap">
+  <p class="result-count" id="resultCount" aria-live="polite"><strong>23</strong> 名の会員が見つかりました</p>
+  <div class="members-grid" id="membersGrid" role="list" aria-label="正会員一覧"></div>
+  <div class="no-results" id="noResults" role="alert">
+    <p>該当する会員が見つかりませんでした。<br>別のキーワードや分野でお試しください。</p>
+  </div>
+</div>
+
+<div class="recruit">
+  <div class="recruit-inner">
+    <div>
+      <h2>☆ 会員募集中 ☆</h2>
+      <p>ATACひろしまの活動趣旨に賛同し、中小企業支援に携わりたい方を募集しています。<br>技術者・経営専門家・研究者など、幅広い分野の方のご参加をお待ちしています。</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="https://atac2009.com/Doc/hpkaiinbosyu.pdf" class="btn-gold" target="_blank" rel="noopener">入会案内（PDF） →</a>
+      <a href="index.html#contact" class="btn-ow">まずは相談する</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2009–2026 NPO法人 ATACひろしま. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="index.html">トップページ</a>
+      <a href="index.html#contact">お問い合わせ</a>
+      <a href="https://atac2009.com/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const TAG={mech:{l:'機械・設計',c:'tag-mech'},weld:{l:'溶接・材料',c:'tag-weld'},quality:{l:'品質管理',c:'tag-quality'},it:{l:'IT・システム',c:'tag-it'},mgmt:{l:'経営・補助金',c:'tag-mgmt'},energy:{l:'省エネ・環境',c:'tag-energy'},material:{l:'材料・研究',c:'tag-material'}};
+
+const M=[
+  {name:'壹岐 正弘',honor:true,photo:'https://atac2009.com/Member/iki.jpg',
+   origin:'日本製鋼所出身 ／ 生産技術・品質管理を経て、広島県担当 特許流通アドバイザー、公財ひろしま産業振興機構 産学官コーディネーターを歴任',
+   exp:'機械工学、品質管理、技術評価、技術マネジメント、知財マネジメント',
+   qual:'実用英語検定2級、高圧ガス作業主任者甲種機械、公害防止管理者水質2種・騒音',
+   loc:'広島市',cats:['mech','quality'],
+   s:'壹岐 正弘 日本製鋼所 特許 産学官 機械工学 品質管理 技術評価 知財 名誉会員'},
+  {name:'伊澤 徹',honor:false,photo:'https://atac2009.com/Member/izawa.jpg',
+   origin:'ＪＦＥ出身（スチール・エンジニアリング）／ 金属材料・プラスチックに関する設計・製造をベースにした品質管理に携わる',
+   exp:'材料設計・製造・加工（溶接）技術、材料評価技術、品質管理（ISO9000）',
+   qual:'品質マネジメントシステム審査員',
+   loc:'福山市',cats:['weld','quality','material'],
+   s:'伊澤 徹 JFE スチール 金属材料 プラスチック 溶接 品質管理 ISO9000 材料評価'},
+  {name:'奥本 真二',honor:false,photo:'https://atac2009.com/Member/okumoto.png',
+   origin:'三菱重工業出身 ／ 製鉄機械の製造に係る生産技術・生産管理・品質管理を幅広く担当。中国合弁会社設立時の新設備・加工技術導入と生産立上げに携わる',
+   exp:'機械加工技術全般（切削・研削）、設備計画立案、生産技術、生産管理、品質管理',
+   qual:'輸出管理実務アソシエート、中国語検定3級、実用英語検定2級',
+   loc:'広島市',cats:['mech','quality'],
+   s:'奥本 真二 三菱重工業 製鉄機械 生産技術 生産管理 品質管理 機械加工 切削 研削 中国'},
+  {name:'小野 守章',honor:false,photo:'https://atac2009.com/Member/ono.jpg',
+   origin:'JFEスチール出身 ／ 鉄鋼材料の設計・新溶接技術・溶接構造物の強度評価技術の研究開発。鉄鋼協会西山記念賞、ものづくり日本大賞受賞。レーザー加工学会理事、溶接学会フェロー、工学博士',
+   exp:'材料および溶接接手の設計・強度評価技術、各種溶接技術の研究開発',
+   qual:'第1種衛生管理者',
+   loc:'岡山市',cats:['weld','material'],
+   s:'小野 守章 JFEスチール 溶接 鉄鋼材料 強度評価 研究開発 工学博士 レーザー加工'},
+  {name:'梶原 友幸',honor:false,photo:'https://atac2009.com/Member/kajiwara.jpg',
+   origin:'三菱重工業出身 ／ 製鉄機械・搬送機械・燃料電池等の機械設備について強度実験・構造解析・損傷調査・トライボロジー関連評価業務に従事',
+   exp:'機械装置の実験計測・構造解析・強度評価・損傷解析・摩擦摩耗評価・製品開発支援（計画・設計・実験・評価）',
+   qual:'技術士（機械）、X線作業主任者',
+   loc:'廿日市市',cats:['mech','material'],
+   s:'梶原 友幸 三菱重工業 機械設備 強度評価 構造解析 損傷解析 トライボロジー 摩擦 摩耗 技術士'},
+  {name:'古賀 哲郎',honor:false,photo:'https://atac2009.com/Member/KOGAimg423.jpg',
+   origin:'三菱重工業出身 ／ 大型運搬機の製造・現地工事・企画管理に携わる間、各種経営改善プロジェクトにも従事',
+   exp:'企画管理（事業計画・コスト・生産管理）',
+   qual:'1級土木施工管理士、機械器具類設置施工監理技術者',
+   loc:'廿日市市',cats:['mgmt'],
+   s:'古賀 哲郎 三菱重工業 大型運搬機 企画管理 事業計画 コスト 生産管理'},
+  {name:'小林 利隆',honor:false,photo:'https://atac2009.com/Member/kobayashi.jpg',
+   origin:'トーヨーエイテック㈱出身 ／ 工作機械の開発・設計・営業・品質保証業務を経験。自動車部品製造・企画管理・表面処理事業部門を幅広く担当',
+   exp:'工作機械の開発・設計、部品製造の工程立案、設備投資計画、採算・事業化検討',
+   qual:'',
+   loc:'安芸郡府中町',cats:['mech'],
+   s:'小林 利隆 トーヨーエイテック 工作機械 開発 設計 品質保証 自動車部品 表面処理'},
+  {name:'重永 信',honor:false,photo:'https://atac2009.com/Member/shigenaga.png',
+   origin:'マツダ出身 ／ RE研究開発部でエンジン開発、購買本部で部品購入業務に従事。退職後はものづくり支援事業広島県地域事務局コーディネーターとして補助金申請書類等の作成支援・指導',
+   exp:'現場改善・VE指導、補助金申請書類等の作成支援・指導',
+   qual:'自動車整備士3級、内燃機関組立技能士2級',
+   loc:'広島市',cats:['mgmt','mech'],
+   s:'重永 信 マツダ エンジン開発 購買 補助金 申請 現場改善 VE指導'},
+  {name:'竹下 仁',honor:false,photo:'https://atac2009.com/Member/takeshita.png',
+   origin:'マツダ出身 ／ シャシー設計・車両開発本部・商品本部の業務を歴任。商品本部長を経て、倉敷化工㈱の社長を4年間務める',
+   exp:'自動車商品企画・車両設計、中小企業の経営指導、人材育成',
+   qual:'',
+   loc:'広島市',cats:['mgmt','mech'],
+   s:'竹下 仁 マツダ シャシー設計 車両開発 商品企画 経営指導 人材育成 倉敷化工'},
+  {name:'田中 松広',honor:false,photo:'https://atac2009.com/Member/tanaka.png',
+   origin:'マツダ出身 ／ 顧客要求調査・分析・設計仕様決定の研究開発領域を担当。海外開発拠点（米国・欧州）のマネジメントも経験。退職後はティア1（デルタ工業）で新製品の企画・開発・プロセス革新に従事',
+   exp:'市場調査・分析、品質機能展開、商品開発推進、経営計画策定',
+   qual:'',
+   loc:'広島市',cats:['mgmt','quality'],
+   s:'田中 松広 マツダ 市場調査 品質機能展開 商品開発 経営計画 海外 デルタ工業'},
+  {name:'谷口 豪',honor:false,photo:'https://atac2009.com/Member/taniguchi.PNG',
+   origin:'カルビー出身 ／ 原料管理・製造・現場管理・工場建設等に携わった後、執行役員として生産部門を担当。その後カルビーロジスティクスで物流管理を担当',
+   exp:'工場管理、物流管理、改善指導',
+   qual:'水質第一種公害防止管理者、運行管理者',
+   loc:'広島市',cats:['mgmt'],
+   s:'谷口 豪 カルビー 工場管理 物流管理 改善指導 生産管理 ロジスティクス'},
+  {name:'寺岡 康行',honor:false,photo:'https://atac2009.com/Member/teraoka_yasuyuki.jpg',
+   origin:'マツダ・トーヨーエイテック出身 ／ 工作機械の生産管理システム開発運用・原価管理・経営計画策定に携わる',
+   exp:'生産管理、原価管理、パソコン活用業務効率化支援',
+   qual:'',
+   loc:'広島市',cats:['mech','it','mgmt'],
+   s:'寺岡 康行 マツダ トーヨーエイテック 生産管理 原価管理 経営計画 パソコン システム'},
+  {name:'中丸 博幸',honor:false,photo:'https://atac2009.com/Member/nakamaru.jpg',
+   origin:'マツダ・トーヨーエイテック出身 ／ 退職後は合資会社イー・アイ・プランを設立、代表を務め現在に至る',
+   exp:'インターネット・PCを活用したシステム開発・運用・保守・教育',
+   qual:'第一種情報処理技術者、第二種電気工事士、第三種電気主任技術者、マイクロソフトオフィシャルトレーナー（Excel）',
+   loc:'広島市',cats:['it'],
+   s:'中丸 博幸 マツダ トーヨーエイテック システム開発 インターネット PC 電気工事士 情報処理 Excel'},
+  {name:'半田 貫士',honor:false,photo:'https://atac2009.com/Member/handa.png',
+   origin:'マツダ・トーヨーエイテック出身 ／ 工作機械の開発・設計・実験研究に携わる',
+   exp:'工作機械の開発・設計、性能評価試験',
+   qual:'機械設計製図技能検定1級、Microsoft Office Specialist Excel Associate',
+   loc:'三原市',cats:['mech'],
+   s:'半田 貫士 マツダ トーヨーエイテック 工作機械 開発 設計 性能評価'},
+  {name:'平岡 哲男',honor:false,photo:'https://atac2009.com/Member/hiraokat.jpg',
+   origin:'マツダ出身 ／ エンジン設計部門で吸排気関連部品の開発設計に従事。約10年間で主考案者として特実案90件以上を登録。退職後は独立行政法人で障害者雇用状況調査業務を担当',
+   exp:'問題分析と解決、コスト開発、使用環境条件に最適な材料選定、MIG溶接部品設計',
+   qual:'',
+   loc:'広島市',cats:['mech','weld'],
+   s:'平岡 哲男 マツダ エンジン設計 吸排気 特許 材料選定 MIG溶接'},
+  {name:'平岡 比呂志',honor:false,photo:'https://atac2009.com/Member/hiraoka.PNG',
+   origin:'トーヨーエイテック出身 ／ 工作機械の開発と機械設計を担当。国内（東京）・海外（中国・韓国）営業も経験。退職後は広島市役所経済観光局ものづくり支援課に従事',
+   exp:'工作機械の機械設計、ものづくり支援',
+   qual:'',
+   loc:'広島市',cats:['mech','mgmt'],
+   s:'平岡 比呂志 トーヨーエイテック 工作機械 機械設計 広島市 ものづくり支援 理事長'},
+  {name:'福永 秀春',honor:true,photo:'https://atac2009.com/Member/fukunaga.gif',
+   origin:'広島大学名誉教授 ／ 広島大学地域共同研究センター長・呉工業高等専門学校校長・日本複合材料学会理事・日本金属学会理事・日本材料学会理事等を歴任。工学博士',
+   exp:'機械材料と加工技術支援、材料複合プロセスの研究開発',
+   qual:'特別教育士（工学・技術）',
+   loc:'兵庫県',cats:['material','mech'],
+   s:'福永 秀春 広島大学 名誉教授 呉工業高等専門学校 複合材料 金属 材料 加工技術 工学博士 名誉会員'},
+  {name:'三木原 正信',honor:false,photo:'https://atac2009.com/Member/mikihara.png',
+   origin:'テイエルブイ出身 ／ 蒸気・システムの製造・販売に携わる。(財)省エネルギーセンターで指導員として省エネ診断に携わる',
+   exp:'工場の設備・機器・ユーティリティにおける省エネルギーの改善指導',
+   qual:'環境マネジメントシステム審査員',
+   loc:'広島市',cats:['energy'],
+   s:'三木原 正信 テイエルブイ 省エネルギーセンター 省エネ診断 蒸気 設備 環境マネジメント'},
+  {name:'水田 桂司',honor:false,photo:'https://atac2009.com/Member/mizuta.png',
+   origin:'三菱重工業出身 ／ 工作機械の工具熱変位抑制・製鉄熱処理炉の急速均一冷却・各種軸受の除熱技術開発など熱に関する技術開発に携わる。工学博士',
+   exp:'各種機械製品の動力性能向上・エネルギー効率改善技術の研究・開発',
+   qual:'',
+   loc:'廿日市市',cats:['mech','energy','material'],
+   s:'水田 桂司 三菱重工業 工作機械 熱変位 熱処理 軸受 エネルギー効率 工学博士'},
+  {name:'三宅 正治',honor:false,photo:'https://atac2009.com/Member/miyake.jpg',
+   origin:'前川製作所出身 ／ 冷凍・空調システムの設計・エネルギー診断業務に携わる',
+   exp:'工場・ビルなどの省エネルギー診断、各種製品におけるエネルギーの有効利用',
+   qual:'エネルギー管理士、第1種冷凍保安責任者、1級管工事施工管理技士',
+   loc:'広島市',cats:['energy'],
+   s:'三宅 正治 前川製作所 冷凍 空調 省エネ エネルギー診断 エネルギー管理士'},
+  {name:'村上 英治',honor:false,photo:'https://atac2009.com/Member/murakamieiji.png',
+   origin:'三菱重工業出身 ／ 火力発電ボイラ・原子炉圧力容器の強度評価・応力解析・構造最適化・疲労クリープ寿命評価などの研究開発に携わる。工学博士',
+   exp:'強度評価、応力解析、損傷評価、破面解析',
+   qual:'',
+   loc:'呉市',cats:['material','mech'],
+   s:'村上 英治 三菱重工業 火力発電 ボイラ 原子炉 強度評価 応力解析 疲労 クリープ 工学博士'},
+  {name:'村上 敏彦',honor:true,photo:'https://atac2009.com/Member/murakami.jpg',
+   origin:'マツダ・トーヨーエイテック出身 ／ マザーマシンの組み立てに携わる',
+   exp:'内面研削盤・専用機・ホーニング機械・スクロール加工機の機械組み立て作業',
+   qual:'機械組立仕上げ作業1級、職業訓練指導員免許（機械科）、第1種安全衛生管理',
+   loc:'広島市',cats:['mech'],
+   s:'村上 敏彦 マツダ トーヨーエイテック 内面研削盤 ホーニング 機械組立 職業訓練 名誉会員'},
+  {name:'米倉 亜州夫',honor:true,photo:'https://atac2009.com/Member/yonekura.jpg',
+   origin:'広島大学名誉教授 ／ コンクリート構造物の材料特性・耐久性向上・耐硫酸化等の研究。広島工業大学教授歴任。「構造物の維持補修技術研究会（RAMS）」会長・(株)米倉社会インフラ技術研究所代表取締役。工学博士',
+   exp:'コンクリート構造物の材料特性、耐久性向上、耐硫酸化、コンクリート構造部材の力学的特性',
+   qual:'コンクリート主任技師',
+   loc:'広島市',cats:['material'],
+   s:'米倉 亜州夫 広島大学 名誉教授 コンクリート 耐久性 硫酸 材料 工学博士 名誉会員'}
+];
+
+function buildCounts(){
+  const c={all:M.length,mech:0,weld:0,quality:0,it:0,mgmt:0,energy:0,material:0};
+  M.forEach(m=>m.cats.forEach(k=>{if(c[k]!==undefined)c[k]++}));
+  Object.keys(c).forEach(k=>{const el=document.getElementById('cnt-'+k);if(el)el.textContent=c[k]});
+}
+
+function card(m,i){
+  const tags=m.cats.map(k=>`<span class="tag ${TAG[k]?.c||'tag-other'}">${TAG[k]?.l||k}</span>`).join('');
+  const honor=m.honor?'<div class="honor-badge">名誉会員</div>':'';
+  const qual=m.qual?`<div class="card-qual"><div class="qual-label">資格・認定</div><div class="qual-text">${m.qual}</div></div>`:'';
+  return`<article class="member-card" role="listitem" style="animation-delay:${i*40}ms" data-cats="${m.cats.join(',')}" data-s="${m.s.toLowerCase()}">
+    <div class="card-top">
+      <img src="${m.photo}" alt="${m.name}" class="m-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="m-photo-ph" style="display:none">${m.name[0]}</div>
+      <div class="m-head">${honor}<div class="m-name">${m.name}</div><div class="m-origin">${m.origin}</div><div class="m-tags">${tags}</div></div>
+    </div>
+    <div class="card-body"><div class="m-expertise"><strong>【専門】</strong>${m.exp}</div></div>
+    ${qual}
+    <div class="card-footer">
+      <span class="m-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${m.loc}</span>
+      <a href="index.html#contact" class="contact-btn">相談する →</a>
+    </div>
+  </article>`;
+}
+
+function applyFilter(){
+  const f=document.querySelector('.fbtn.active').dataset.filter;
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  const cards=document.querySelectorAll('.member-card');
+  let n=0;
+  cards.forEach(c=>{
+    const mf=f==='all'||c.dataset.cats.split(',').includes(f);
+    const ms=!q||c.dataset.s.includes(q);
+    c.style.display=(mf&&ms)?'':'none';
+    if(mf&&ms)n++;
+  });
+  document.getElementById('resultCount').innerHTML=`<strong>${n}</strong> 名の会員が見つかりました`;
+  document.getElementById('noResults').classList.toggle('show',n===0);
+}
+
+function init(){
+  buildCounts();
+  document.getElementById('membersGrid').innerHTML=M.map((m,i)=>card(m,i)).join('');
+  document.querySelectorAll('.fbtn').forEach(b=>{
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.fbtn').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});
+      this.classList.add('active');this.setAttribute('aria-pressed','true');applyFilter();
+    });
+  });
+  let t;
+  document.getElementById('searchInput').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(applyFilter,200)});
+  const f=new URLSearchParams(location.search).get('filter');
+  if(f){const b=document.querySelector(`.fbtn[data-filter="${f}"]`);if(b){b.click();b.scrollIntoView({behavior:'smooth',inline:'center'})}}
+}
+
+document.getElementById('hamburger').addEventListener('click',function(){
+  const nav=document.getElementById('mobileNav');
+  const open=nav.classList.toggle('open');
+  this.setAttribute('aria-expanded',open);
+});
+
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
